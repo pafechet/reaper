@@ -1,0 +1,51 @@
+[package]
+name = "reaper"
+version = "0.1.0"
+edition = "2021"
+description = "A blazing-fast dead code finder for Git repositories"
+authors = ["reaper"]
+
+[[bin]]
+name = "reaper"
+path = "src/main.rs"
+
+[dependencies]
+# CLI
+clap = { version = "4", features = ["derive", "color"] }
+
+# Parallelism
+rayon = "1"
+
+# AST parsing
+tree-sitter = "0.22"
+tree-sitter-python = "0.21"
+tree-sitter-javascript = "0.21"
+
+# Git-aware file walking
+ignore = "0.4"
+
+# Terminal output
+colored = "2"
+indicatif = { version = "0.17", features = ["rayon"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Error handling
+anyhow = "1"
+
+# Config
+toml = "0.8"
+
+# Interactive prompts
+dialoguer = "0.11"
+
+# Open browser/files
+open = "5"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
