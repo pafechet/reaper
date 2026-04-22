@@ -1,0 +1,30 @@
+
+# compiled python files
+*.pyc
+*.pyo
+*.pyd
+
+# virtual environments
+.venv/
+venv/
+env/
+
+# caches
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# editor files
+.vscode/
+.idea/
+
+# temporary files
+*.tmp
+*.log
+
+# target directory for compiled rust code
+target/
+
+# lock files
+Cargo.lock
